@@ -1,4 +1,13 @@
-# REPROGEN CENTRAL V1.3 — Importador Concept Plus Inteligente
+# REPROGEN CENTRAL V1.4 — Painel reprodutivo
+
+## Novidades da V1.4
+- Painel reprodutivo no topo da Central (Direção A, "Noite e Ouro"): matrizes expostas, IATFs, concepção geral, prenhez acumulada, prenhez final e vazias + descarte.
+- Gráficos: situação final das matrizes (rosca), taxa de prenhez acumulada por rodada, evolução da concepção por lote e concepção por touro (azul na média ou acima, vermelho abaixo).
+- Filtros do painel: fazenda, ano/estação e lote. Botão "Ver exemplo" com dados ilustrativos, que não entram na base, no Supabase nem na exportação.
+- Regras: concepção = prenhas ÷ IATFs com DG, por rodada; prenhez = matrizes prenhes únicas ÷ expostas; DG FINAL tem prioridade; DG vazio/SDG/FALTOU fica pendente; 0D = vazia orientada ao descarte; prenhez de repasse fica fora da concepção da IATF.
+- Correções: análise local não quebra mais quando há matriz com IATF e DG pendente; o cabeçalho "Nº DA MATRIZ / ID_ANIMAL" passa a ser reconhecido na importação; caminhos dos ícones do PWA corrigidos (o app instalado volta a funcionar offline); cache do service worker renovado para v1-4.
+
+## Histórico V1.3 — Importador Concept Plus Inteligente
 
 ## Objetivo
 Central preparada para GitHub Pages com importação de planilha Concept Plus pronta, pré-validação, conversão para eventos auditáveis e envio para Supabase.
