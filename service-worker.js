@@ -1,5 +1,4 @@
-const CACHE='reprogen-central-v1-4';
-const ASSETS=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))});
+const cacheName='rp-legado-central-1'
+self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['index.html','recuperar.html'].map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())))
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
+self.addEventListener('fetch',e=>{const req=e.request,url=new URL(req.url),root=new URL(self.registration.scope);if(req.method!=='GET'||url.origin!==root.origin||!url.pathname.startsWith(root.pathname))return;const path=url.pathname.slice(root.pathname.length)||'index.html';if(!['index.html','recuperar.html'].includes(path))return;e.respondWith(fetch(req,{cache:'no-cache'}).then(r=>r.ok?r:Promise.reject()).catch(async()=>{const c=await caches.open(cacheName);return (await c.match(new URL(path,root).href))||Response.error()}))})
